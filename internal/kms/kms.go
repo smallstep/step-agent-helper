@@ -17,7 +17,6 @@ type KMS struct {
 
 type signerLoader interface {
 	CreateSigner(req *apiv1.CreateSignerRequest) (crypto.Signer, error)
-	LoadCertificate(req *apiv1.LoadCertificateRequest) (*x509.Certificate, error)
 	LoadCertificateChain(req *apiv1.LoadCertificateChainRequest) ([]*x509.Certificate, error)
 	Close() error
 }
