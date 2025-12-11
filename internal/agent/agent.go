@@ -72,7 +72,7 @@ func NewConfig(ctx context.Context) (*Config, error) {
 		if ctx.Err() != nil {
 			return nil, fmt.Errorf("failed getting agent configuration: timed out")
 		}
-		return nil, fmt.Errorf("failed getting agent configuration: %s", stderr)
+		return nil, fmt.Errorf("failed getting agent configuration: %s", stderr.String())
 	}
 
 	var cfg Config
@@ -100,11 +100,8 @@ func getAgentBinary() (string, error) {
 	}
 
 	for _, path := range paths {
-		if info, err := os.Stat(path); err == nil && !info.IsDir() {
-			// Check if it's executable
-			if info.Mode()&0111 != 0 {
-				return path, nil
-			}
+		if path, err := exec.LookPath(path); err == nil {
+			return path, nil
 		}
 	}
 
