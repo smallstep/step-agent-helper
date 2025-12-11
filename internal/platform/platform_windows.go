@@ -9,4 +9,3 @@ import (
 func stateDir() string {
 	return filepath.Join(xdg.DataHome, "Smallstep")
 }
-

@@ -15,11 +15,11 @@ import (
 )
 
 type endpoint struct {
-	id      string
-	name    string
-	keyFile string
+	id       string
+	name     string
+	keyFile  string
 	certFile string
-	kms     *kms.KMS
+	kms      *kms.KMS
 }
 
 func (e *endpoint) ID() string {
@@ -34,7 +34,7 @@ func (e *endpoint) Signer() (crypto.Signer, error) {
 	if e.keyFile == "" {
 		return nil, errors.New("endpoint does not have a key")
 	}
-	
+
 	signer, err := e.kms.CreateSigner(&apiv1.CreateSignerRequest{
 		SigningKey: e.keyFile,
 	})
@@ -58,7 +58,7 @@ func (e *endpoint) CertificateChain() ([]*x509.Certificate, error) {
 	if e.certFile == "" {
 		return nil, errors.New("endpoint does not have a certificate")
 	}
-	
+
 	_, err := uri.Parse(e.certFile)
 	if err != nil {
 		return pemutil.ReadCertificateBundle(e.certFile)
@@ -76,7 +76,7 @@ func (e *endpoint) CertificateChain() ([]*x509.Certificate, error) {
 		return nil, fmt.Errorf("error loading endpoint certificate chain: %w", err)
 	}
 
-	return chain, nil 
+	return chain, nil
 }
 
 func (e *endpoint) TLSCertificate() (tls.Certificate, error) {

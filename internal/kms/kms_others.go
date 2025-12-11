@@ -15,21 +15,21 @@ import (
 
 func newKMS(ctx context.Context, o apiv1.Options) (*KMS, error) {
 	if o.StorageDirectory == "" {
-		o.StorageDirectory = filepath.Join(step.Path(), "tpm")  
+		o.StorageDirectory = filepath.Join(step.Path(), "tpm")
 	}
-	
+
 	k, err := tpmkms.New(ctx, apiv1.Options{
 		Type:             o.Type,
 		StorageDirectory: o.StorageDirectory,
 	})
-	
+
 	if err != nil {
 		return nil, fmt.Errorf("error initializing tpmkms: %w", err)
 	}
-	
+
 	return &KMS{
-		typ:           apiv1.TPMKMS,
-		backend:       k,
+		typ:     apiv1.TPMKMS,
+		backend: k,
 	}, nil
 }
 

@@ -13,11 +13,11 @@ import (
 )
 
 type Config struct {
-	ID                     string               `json:"id,omitempty"`
-	HostID                 string               `json:"hostId,omitempty"`
-	TeamID                 string               `json:"teamId,omitempty"`
+	ID                     string                 `json:"id,omitempty"`
+	HostID                 string                 `json:"hostId,omitempty"`
+	TeamID                 string                 `json:"teamId,omitempty"`
 	CertificateAuthorities []CertificateAuthority `json:"certificateAuthorities,omitempty"`
-	Endpoints              []Endpoint     `json:"endpoints,omitempty"`
+	Endpoints              []Endpoint             `json:"endpoints,omitempty"`
 }
 
 // CertificateAuthority represents a configured certificate authority.
@@ -33,8 +33,8 @@ type Endpoint struct {
 	Name            string           `json:"name,omitempty"`
 	AuthorityID     string           `json:"authorityId,omitempty"`
 	Provisioner     string           `json:"provisioner,omitempty"`
-	CertificateInfo *CertificateInfo  `json:"certificateInfo,omitempty"`
-	KeyInfo         *KeyInfo   `json:"keyInfo,omitempty"`
+	CertificateInfo *CertificateInfo `json:"certificateInfo,omitempty"`
+	KeyInfo         *KeyInfo         `json:"keyInfo,omitempty"`
 	DisplayName     string           `json:"displayName,omitempty"`
 }
 
@@ -45,8 +45,8 @@ type CertificateInfo struct {
 	CrtFile  string `json:"crtFile,omitempty"`
 	KeyFile  string `json:"keyFile,omitempty"`
 	RootFile string `json:"rootFile,omitempty"`
-	CrtURI string `json:"crtUri,omitempty"`
-	KeyURI string `json:"keyUri,omitempty"`
+	CrtURI   string `json:"crtUri,omitempty"`
+	KeyURI   string `json:"keyUri,omitempty"`
 }
 
 // KeyInfo contains key configuration for an endpoint.
@@ -61,7 +61,7 @@ func NewConfig(ctx context.Context) (*Config, error) {
 	if err != nil {
 		return nil, err
 	}
-	
+
 	cmd := exec.CommandContext(ctx, exe, "config")
 
 	var stdout, stderr bytes.Buffer

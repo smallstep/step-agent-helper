@@ -10,9 +10,9 @@ import (
 )
 
 type KMS struct {
-	typ                   apiv1.Type
-	backend               signerLoader
- 	applicationTag        string //nolint:unused,nolintlint // used on darwin
+	typ            apiv1.Type
+	backend        signerLoader
+	applicationTag string //nolint:unused,nolintlint // used on darwin
 }
 
 type signerLoader interface {

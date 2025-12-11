@@ -24,7 +24,7 @@ import "C"
 
 const (
 	AgentTokenName = "setoken"
-	AgentBundleID = "com.smallstep.Agent"
+	AgentBundleID  = "com.smallstep.Agent"
 )
 
 type identity struct {
@@ -77,11 +77,11 @@ func Identity(name string) (*identity, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer label.Release()	
-	
+	defer label.Release()
+
 	query := cf.Dictionary{
-		security.KSecClass: security.KSecClassIdentity,
-		security.KSecAttrLabel: label, 
+		security.KSecClass:     security.KSecClassIdentity,
+		security.KSecAttrLabel: label,
 		// narrow search to just the agent token
 		security.KSecAttrTokenID: tokenID,
 		// CTK identities use a special access group
@@ -95,7 +95,7 @@ func Identity(name string) (*identity, error) {
 		return nil, err
 	}
 	defer cfQuery.Release()
-	
+
 	var result cf.TypeRef
 	if err := security.SecItemCopyMatching(cfQuery, &result); err != nil {
 		if errors.Is(err, security.ErrNotFound) {

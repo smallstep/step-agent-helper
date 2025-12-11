@@ -17,19 +17,18 @@ const DefaultAgentBundleID = "com.smallstep.Agent"
 func newKMS(ctx context.Context, o apiv1.Options) (*KMS, error) {
 	k := &ctkKMS{
 		tokenName: DefaultAgentTokenName,
-		bundleID: DefaultAgentBundleID,
+		bundleID:  DefaultAgentBundleID,
 	}
 
 	return &KMS{
-		typ:           apiv1.MacKMS,
-		backend:       k,
+		typ:     apiv1.MacKMS,
+		backend: k,
 	}, nil
 }
 
-
 type ctkKMS struct {
 	tokenName string
-	bundleID string
+	bundleID  string
 }
 
 func (k *ctkKMS) CreateSigner(req *apiv1.CreateSignerRequest) (crypto.Signer, error) {
@@ -42,12 +41,12 @@ func (k *ctkKMS) CreateSigner(req *apiv1.CreateSignerRequest) (crypto.Signer, er
 	if name == "" {
 		return nil, fmt.Errorf("error parsing %q: name is required", req.SigningKey)
 	}
-	
+
 	id, err := cryptotokenkit.Identity(name)
 	if err != nil {
 		return nil, fmt.Errorf("error loading identity: %w", err)
 	}
-	
+
 	return id.Signer(), nil
 }
 
@@ -61,7 +60,7 @@ func (k *ctkKMS) LoadCertificateChain(req *apiv1.LoadCertificateChainRequest) ([
 	if name == "" {
 		return nil, fmt.Errorf("error parsing %q: name is required", req.Name)
 	}
-	
+
 	id, err := cryptotokenkit.Identity(name)
 	if err != nil {
 		return nil, fmt.Errorf("error loading identity: %w", err)
