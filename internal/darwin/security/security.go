@@ -46,7 +46,6 @@ import (
 	"math/big"
 	"unsafe"
 
-
 	_ "github.com/smallstep/step-agent-helper/internal/darwin/common" // shared C code dependency
 	cf "github.com/smallstep/step-agent-helper/internal/darwin/corefoundation"
 )

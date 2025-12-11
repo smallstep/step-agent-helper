@@ -24,7 +24,7 @@ func New(ctx context.Context) (*Agent, error) {
 	}
 
 	return &Agent{
-		kms:        kms,
+		kms: kms,
 	}, nil
 }
 
@@ -35,14 +35,14 @@ func (a *Agent) Endpoints(ctx context.Context) ([]*endpoint, error) {
 	}
 
 	endpoints := make([]*endpoint, len(cfg.Endpoints))
-	
+
 	for i, ep := range cfg.Endpoints {
 		endpoints[i] = &endpoint{
-			id: ep.ID,
-			name: ep.Name,
-			keyFile: ep.CertificateInfo.KeyURI,
+			id:       ep.ID,
+			name:     ep.Name,
+			keyFile:  ep.CertificateInfo.KeyURI,
 			certFile: ep.CertificateInfo.CrtFile,
-			kms: a.kms,
+			kms:      a.kms,
 		}
 	}
 
@@ -60,7 +60,6 @@ func (a *Agent) Endpoint(ctx context.Context, name string) (*endpoint, error) {
 			return ep, nil
 		}
 	}
-	
+
 	return nil, fmt.Errorf("endpoint %q does not exist", name)
 }
-
