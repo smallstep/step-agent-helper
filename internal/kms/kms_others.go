@@ -7,10 +7,11 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/smallstep/step-agent-helper/internal/step"
 	"go.step.sm/crypto/kms/apiv1"
 	"go.step.sm/crypto/kms/tpmkms"
 	"go.step.sm/crypto/kms/uri"
+
+	"github.com/smallstep/step-agent-helper/internal/step"
 )
 
 func newKMS(ctx context.Context, o apiv1.Options) (*KMS, error) {
