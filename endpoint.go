@@ -8,10 +8,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/smallstep/step-agent-helper/internal/kms"
 	"go.step.sm/crypto/kms/apiv1"
 	"go.step.sm/crypto/kms/uri"
 	"go.step.sm/crypto/pemutil"
+
+	"github.com/smallstep/step-agent-helper/internal/kms"
 )
 
 type endpoint struct {

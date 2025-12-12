@@ -6,9 +6,10 @@ import (
 	"crypto/x509"
 	"fmt"
 
-	"github.com/smallstep/step-agent-helper/internal/darwin/cryptotokenkit"
 	"go.step.sm/crypto/kms/apiv1"
 	"go.step.sm/crypto/kms/uri"
+
+	"github.com/smallstep/step-agent-helper/internal/darwin/cryptotokenkit"
 )
 
 const DefaultAgentTokenName = "setoken"

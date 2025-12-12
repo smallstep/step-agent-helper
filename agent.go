@@ -4,10 +4,11 @@ import (
 	"context"
 	"fmt"
 
+	"go.step.sm/crypto/kms/apiv1"
+
 	"github.com/smallstep/step-agent-helper/internal/agent"
 	"github.com/smallstep/step-agent-helper/internal/kms"
 	"github.com/smallstep/step-agent-helper/internal/step"
-	"go.step.sm/crypto/kms/apiv1"
 )
 
 type Agent struct {
